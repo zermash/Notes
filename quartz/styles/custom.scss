@@ -72,7 +72,7 @@ article .katex-display {
    =================================== */
 
 /* Сетка */
-article h2 + ul {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -82,7 +82,7 @@ article h2 + ul {
 }
 
 /* Основа каждой карточки */
-article h2 + ul > li {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) > li {
   display: flex !important;
   flex-direction: column;
   min-width: 0;
@@ -97,20 +97,21 @@ article h2 + ul > li {
   transition: background 0.2s, transform 0.2s;
 }
 
-article h2 + ul > li:hover {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) > li:has(a .subject-icon):hover {
   background: #303030 !important;
   transform: translateY(-2px);
 }
 
 /* Убираем отступ у промежуточного абзаца */
-article h2 + ul > li > p {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) > li > p {
   display: flex;
   flex: 1;
   margin: 0 !important;
 }
 
 /* Ссылка занимает карточку */
-article h2 + ul > li a {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) > li a:has(.subject-icon),
+article ul:has(> li a .subject-icon, > li .subject-placeholder) > li .subject-placeholder {
   display: flex !important;
   flex-direction: column;
   align-items: flex-start;
@@ -124,30 +125,30 @@ article h2 + ul > li a {
 }
 
 /* Название и описание */
-article .subject-info {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) .subject-info {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-top: 10px;
 }
 
-article .subject-info strong {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) .subject-info strong {
   color: #eee !important;
   font-size: 16px;
 }
 
-article .subject-info small {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) .subject-info small {
   color: #aaa !important;
   font-size: 13px;
 }
 
 /* Иконка */
-article .subject-icon {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) .subject-icon {
   font-size: 26px;
 }
 
 /* Стрелка внизу справа */
-article .subject-arrow {
+article ul:has(> li a .subject-icon, > li .subject-placeholder) .subject-arrow {
   align-self: flex-end;
   margin-top: auto;
   color: #aaa;
@@ -156,15 +157,46 @@ article .subject-arrow {
 
 /* Мобильная версия */
 @media (max-width: 600px) {
-  article h2 + ul {
+  article ul:has(> li a .subject-icon, > li .subject-placeholder) {
     grid-template-columns: 1fr;
   }
 
-  article h2 + ul > li {
+  article ul:has(> li a .subject-icon, > li .subject-placeholder) > li {
     min-height: 130px;
   }
 
-  article h2 + ul > li a {
+  article ul:has(> li a .subject-icon, > li .subject-placeholder) > li a:has(.subject-icon),
+  article ul:has(> li a .subject-icon, > li .subject-placeholder) > li .subject-placeholder {
     padding: 16px;
   }
+}
+
+/* Экзаменационные карточки без ссылок: никаких переходов на 404. */
+article .subject-placeholder {
+  cursor: default;
+}
+
+article .subject-status {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 12px;
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Видимая граница фокуса при управлении с клавиатуры. */
+article a:has(.subject-icon):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+/* Разделитель между теорией и экзаменами. */
+article:has(.subject-icon) > hr {
+  height: 1px;
+  border: 0;
+  background: var(--lightgray);
+  margin: 40px 0;
+  width: 100%;
 }
