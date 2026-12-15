@@ -12,24 +12,24 @@
   unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 :root {
-  --paper: #f8f9fc;
+  --paper: #f5f6f5;
   --surface: #fff;
-  --edge: #dce1ea;
-  --ink: #151e33;
-  --muted: #58667d;
-  --accent: #294fe1;
-  --hover: #edf2ff;
-  --text: #303c53;
+  --edge: #d8dfe1;
+  --ink: #27343e;
+  --muted: #55646f;
+  --accent: #426587;
+  --hover: #e5edf4;
+  --text: #35434b;
 }
 html[saved-theme="dark"] {
-  --paper: #101521;
-  --surface: #1a2131;
-  --edge: #343e54;
-  --ink: #f0f3ff;
-  --muted: #b2bfd7;
-  --accent: #a3bcff;
-  --hover: #243352;
-  --text: #d5dff2;
+  --paper: #1b2027;
+  --surface: #242c35;
+  --edge: #38434e;
+  --ink: #e4e8ec;
+  --muted: #aab6c1;
+  --accent: #9dbbd6;
+  --hover: #2c3c4c;
+  --text: #cbd3da;
   color-scheme: dark;
 }
 body {
@@ -218,20 +218,20 @@ html[reader-mode="on"] .readermode svg {
   display: none;
 }
 .physics {
-  --wash: #ffedc3;
-  --tone: #7f420b;
+  --wash: #f1e7d5;
+  --tone: #735731;
 }
 .analysis {
-  --wash: #dbe8ff;
-  --tone: #234cac;
+  --wash: #e2ebf3;
+  --tone: #3b5877;
 }
 .geometry {
-  --wash: #ccf2e6;
-  --tone: #145f48;
+  --wash: #dfede6;
+  --tone: #355f50;
 }
 .pdf {
-  --wash: #ffe3e0;
-  --tone: #9f2d25;
+  --wash: #f2e4e0;
+  --tone: #804a43;
 }
 .catalog h1 + ul strong {
   font-weight: 695;
@@ -822,12 +822,12 @@ article {
 
 /* Сохранение прогресса. */
 :root {
-  --passed: #107159;
-  --passed-bg: #e2f6ee;
+  --passed: #376b58;
+  --passed-bg: #e6f0ea;
 }
 html[saved-theme="dark"] {
-  --passed: #86e6c6;
-  --passed-bg: #16362f;
+  --passed: #96c6af;
+  --passed-bg: #253931;
 }
 .study-line {
   display: flex;
@@ -1070,3 +1070,48 @@ html[saved-theme="dark"] {
     display: none;
   }
 }
+
+
+/* Course map palette, including the separately installed map script. */
+.with-atlas .atlas {
+  --wire: #8598a9;
+  --rail: #718ba3;
+  --hub: #eee5d7;
+  --hub-edge: #cabb9f;
+  --hub-ink: #594832;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--edge) 65%, transparent) .8px, transparent 1px);
+}
+html[saved-theme="dark"] {
+  .with-atlas .atlas {
+    --wire: #607789;
+    --rail: #708ca7;
+    --hub: #3b352e;
+    --hub-edge: #78674f;
+    --hub-ink: #e4d1ad;
+  }
+  .physics { --wash: #3b352e; --tone: #e4d1ad; }
+  .analysis { --wash: #2b3a49; --tone: #acc6dd; }
+  .geometry { --wash: #283c36; --tone: #abd1bd; }
+  .pdf { --wash: #403131; --tone: #ddb8b0; }
+}
+.with-atlas .atlas .atlas-hub {
+  background: var(--hub);
+  border-color: var(--hub-edge);
+  color: var(--hub-ink);
+  box-shadow: none;
+}
+.with-atlas .atlas .complete .atlas-hub {
+  background: var(--passed-bg);
+  color: var(--passed);
+  border-color: var(--passed);
+}
+.with-atlas .atlas .atlas-node {
+  box-shadow: none;
+}
+.with-atlas .atlas .atlas-node.up-next {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.with-atlas .atlas .atlas-node.passed {
+  border-color: color-mix(in srgb, var(--passed) 55%, var(--edge));
+}
+.mast .brand svg { filter: saturate(.55); }
