@@ -1,3 +1,4 @@
+import { NotesFrame } from "./NotesFrame"
 import { PageFrame } from "./types"
 import { DefaultFrame } from "./DefaultFrame"
 import { FullWidthFrame } from "./FullWidthFrame"
@@ -20,6 +21,7 @@ export type { RegisteredFrame } from "./registry"
  */
 const builtinFrames: Record<string, PageFrame> = {
   default: DefaultFrame,
+  notes: NotesFrame,
   "full-width": FullWidthFrame,
   minimal: MinimalFrame,
 }

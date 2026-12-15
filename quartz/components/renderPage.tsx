@@ -14,6 +14,7 @@ import { GlobalConfiguration } from "../cfg"
 import { i18n } from "../i18n"
 import { styleText } from "util"
 import { resolveFrame } from "./frames"
+import { notesPageClass } from "./frames/NotesFrame"
 import type { TreeTransform } from "../plugins/types"
 import type { BuildCtx } from "../util/ctx"
 
@@ -74,13 +75,19 @@ export function pageResources(
   const contentIndexPath = joinSegments(baseDir, "static/contentIndex.json")
   const contentIndexScript = `const fetchData = fetch("${contentIndexPath}").then(data => data.json())`
 
+  // Keep the math layout available offline, including on project Pages URLs.
+  const katex = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"
+  const localMath = (src: string) =>
+    src.startsWith(katex) ? joinSegments(baseDir, "static/katex", src.slice(katex.length)) : src
   const resources: StaticResources = {
     css: [
       {
         content: joinSegments(baseDir, cssFile),
       },
       ...componentCssResources,
-      ...resolvedCss,
+      ...resolvedCss.map((style) =>
+        style.inline ? style : { ...style, content: localMath(style.content) },
+      ),
     ],
     js: [
       {
@@ -94,7 +101,9 @@ export function pageResources(
         spaPreserve: true,
         script: contentIndexScript,
       },
-      ...resolvedJs,
+      ...resolvedJs.map((script) =>
+        script.contentType === "external" ? { ...script, src: localMath(script.src) } : script,
+      ),
     ],
     additionalHead: staticResources.additionalHead,
   }
@@ -346,7 +355,7 @@ export function renderPage(
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
-      <body data-slug={slug} data-basepath={basePath}>
+      <body class={notesPageClass(slug)} data-slug={slug} data-basepath={basePath}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>
           <Body {...componentData}>
